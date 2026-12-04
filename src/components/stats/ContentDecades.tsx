@@ -11,42 +11,22 @@ interface ContentDecadesProps {
 
 export const ContentDecades = ({ decades }: ContentDecadesProps) => {
   if (decades.length === 0) return null;
-
   const maxTime = Math.max(...decades.map(d => d.watchTime));
-
   return (
     <div className="space-y-6">
-      <SectionHeader icon={History} title="Your Time Machine" subtitle="Which era do you love most?" />
-
+      <SectionHeader icon={History} title="Votre machine à remonter le temps" subtitle="Quelle décennie préférez-vous ?" />
       <StatCard>
         <div className="space-y-4">
           {decades.map((decade, index) => (
-            <motion.div
-              key={decade.decade}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={VIEWPORT}
-              transition={{ delay: index * 0.1, duration: 0.7, ease: EASE_OUT_EXPO }}
-              className="space-y-2"
-            >
+            <motion.div key={decade.decade} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={VIEWPORT} transition={{ delay: index * 0.1, duration: 0.7, ease: EASE_OUT_EXPO }} className="space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl font-bold text-primary">{decade.decade}</span>
-                  <span className="text-muted-foreground text-sm">
-                    {decade.count} {decade.count === 1 ? 'play' : 'plays'}
-                  </span>
+                  <span className="text-muted-foreground text-sm">{decade.count} {decade.count === 1 ? 'lecture' : 'lectures'}</span>
                 </div>
                 <span className="text-foreground font-medium">{formatDuration(decade.watchTime)}</span>
               </div>
-              <div className="h-2 bg-muted rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${(decade.watchTime / maxTime) * 100}%` }}
-                  viewport={VIEWPORT}
-                  transition={{ delay: index * 0.1, duration: 1, ease: EASE_OUT_EXPO }}
-                  className="h-full bg-gradient-to-r from-cyan to-blue rounded-full"
-                />
-              </div>
+              <div className="h-2 bg-muted rounded-full overflow-hidden"><motion.div initial={{ width: 0 }} whileInView={{ width: `${(decade.watchTime / maxTime) * 100}%` }} viewport={VIEWPORT} transition={{ delay: index * 0.1, duration: 1, ease: EASE_OUT_EXPO }} className="h-full bg-gradient-to-r from-cyan to-blue rounded-full" /></div>
             </motion.div>
           ))}
         </div>
